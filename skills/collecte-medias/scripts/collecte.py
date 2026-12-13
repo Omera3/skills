@@ -461,7 +461,14 @@ def main():
     s.set_defaults(f=cmd_liste)
 
     a = p.parse_args()
-    a.f(a)
+    try:
+        a.f(a)
+    except subprocess.CalledProcessError as e:
+        sys.exit(f"! {e.cmd[0]} a échoué (code {e.returncode}). Pour YouTube depuis un serveur cloud : "
+                 "le domaine *.googlevideo.com doit être autorisé, et YouTube peut demander une connexion "
+                 "(--cookies-navigateur chrome sur un ordinateur).")
+    except urllib.error.URLError as e:
+        sys.exit(f"! réseau : {e}")
 
 
 if __name__ == "__main__":
